@@ -295,16 +295,16 @@ function createPlanet(
   planet.position.x = position;
   planet.rotation.z = (tilt * Math.PI) / 180;
 
-  // add orbit path
+  // we have to add orbit path
   const orbitPath = new THREE.EllipseCurve(
     0,
-    0, // ax, aY
-    position,
-    position, // xRadius, yRadius
     0,
-    2 * Math.PI, // aStartAngle, aEndAngle
-    false, // aClockwise
-    0, // aRotation
+    position,
+    position,
+    0,
+    2 * Math.PI,
+    false,
+    0,
   );
 
   const pathPoints = orbitPath.getPoints(100);
